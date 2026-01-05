@@ -1,0 +1,31 @@
+<%= form_with model: kitten do |f| %>
+  <% if kitten.errors.any? %>
+    <ul>
+      <% kitten.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div>
+    <%= f.label :name %>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <%= f.label :age %>
+    <%= f.number_field :age %>
+  </div>
+
+  <div>
+    <%= f.label :cuteness %>
+    <%= f.number_field :cuteness %>
+  </div>
+
+  <div>
+    <%= f.label :softness %>
+    <%= f.number_field :softness %>
+  </div>
+
+  <%= f.submit %>
+<% end %>
